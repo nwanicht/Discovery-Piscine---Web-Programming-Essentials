@@ -1,1 +1,21 @@
+name: Run Shell Script
 
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  run-script:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Make script executable and run
+        run: |
+          chmod +x build.sh
+          ./build.sh 00 01 02
+          ls -la
