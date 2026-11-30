@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basics</title>
+  <style>
+    body {
+      background-color: pink;
+      margin: 0;
+      padding: 24px;
+      font-family: Arial, sans-serif;
+    }
+
+    h1 {
+      color: white;
+      text-align: center;
+      font-size: 3.5rem;
+      margin-top: 20px;
+      margin-bottom: 40px;
+    }
+
+    .shops-container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .shop-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 320px;
+    }
+
+    .shop-item img {
+      width: 280px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      background-color: #ffffff;
+    }
+
+    .shop-item a {
+      color: #111111;
+      font-size: 1.1rem;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    hr {
+      border: none;
+      border-top: 2px solid #ffffff;
+      width: 100%;
+      margin: 30px 0 16px 0;
+    }
+
+    .footer-credit {
+      text-align: right;
+      font-style: italic;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 1rem;
+      color: #111111;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome to Basics! ★</h1>
+
+  <div class="shops-container">
+    <div class="shop-item">
+      <img
+        src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80"
+        alt="Online Gadget Shop"
+      />
+      <a href="https://www.amazon.com" target="_blank" rel="noopener noreferrer">
+        Visit Amazon Shop
+      </a>
+    </div>
+
+    <div class="shop-item">
+      <img
+        src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80"
+        alt="Online Sneaker Shop"
+      />
+      <a href="https://www.nike.com" target="_blank" rel="noopener noreferrer">
+        Visit Nike Shop
+      </a>
+    </div>
+  </div>
+
+  <hr />
+
+  <div class="footer-credit">&copy; login 2026</div>
+</body>
+</html>
