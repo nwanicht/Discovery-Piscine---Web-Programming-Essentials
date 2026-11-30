@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Table - Cell 2-0</title>
+  <style>
+    /* รีเซ็ตระยะขอบและบังคับให้ตารางคลุมเต็มหน้าจอ */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    table {
+      width: 100%;
+      height: 100%;
+      border-collapse: collapse;
+      table-layout: fixed; /* ช่วยให้คอลัมน์หดขยายสม่ำเสมอเมื่อย่อหน้าจอ */
+    }
+
+    td, th {
+      border: 2px solid #222222;
+      padding: 16px;
+      text-align: center;
+      vertical-align: middle;
+      word-wrap: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    th {
+      background-color: #1e293b;
+      color: #ffffff;
+      font-size: clamp(1rem, 2vw, 1.5rem);
+    }
+
+    td {
+      font-size: clamp(0.875rem, 1.8vw, 1.25rem);
+    }
+
+    .col-1 {
+      background-color: #fde68a;
+    }
+
+    .col-2 {
+      background-color: #bae6fd;
+    }
+
+    .col-3 {
+      background-color: #bbf7d0;
+    }
+
+    /* ปรับพฤติกรรมเมื่อหน้าจอแคบ (เช่น มือถือ หรือย่อหน้าต่างเบราว์เซอร์) */
+    @media screen and (max-width: 600px) {
+      table {
+        height: auto;
+        table-layout: auto;
+      }
+
+      thead {
+        display: none; /* ซ่อนหัวตารางด้านบน แล้วแสดงชื่อหัวข้อข้างหน้าแต่ละช่องแทน */
+      }
+
+      tr {
+        display: block;
+        border-bottom: 4px solid #222222;
+      }
+
+      td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-align: right;
+        width: 100%;
+        padding: 14px 16px;
+      }
+
+      td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        text-align: left;
+        margin-right: 12px;
+        color: #111827;
+      }
+    }
+  </style>
+</head>
+<body>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Column 1</th>
+        <th scope="col">Column 2</th>
+        <th scope="col">Column 3</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="col-1" data-label="Column 1">Cell A1 — Responsive Layout</td>
+        <td class="col-2" data-label="Column 2">Cell A2 — Full Viewport</td>
+        <td class="col-3" data-label="Column 3">Cell A3 — Pure HTML &amp; CSS</td>
+      </tr>
+      <tr>
+        <td class="col-1" data-label="Column 1">Cell B1 — Resize Browser</td>
+        <td class="col-2" data-label="Column 2">Cell B2 — Shrinks Smoothly</td>
+        <td class="col-3" data-label="Column 3">Cell B3 — No JavaScript</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>
