@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parallax - Discovery Piscine</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: Arial, Helvetica, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    /* ส่วนรูปภาพแบบ Parallax */
+    .parallax {
+      min-height: 100vh;
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* เลเยอร์มืดบาง ๆ ช่วยให้อ่านข้อความบนรูปได้ชัดขึ้น */
+    .parallax::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .img-one {
+      background-image: url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80");
+    }
+
+    .img-two {
+      background-image: url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=80");
+    }
+
+    .message {
+      position: relative;
+      z-index: 1;
+      color: #ffffff;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+      text-align: center;
+      padding: 16px 24px;
+    }
+
+    /* บล็อกสีดำตรงกลาง */
+    .black-block {
+      background-color: #000000;
+      color: #ffffff;
+      min-height: 60vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .black-block p {
+      font-size: 1.4rem;
+      max-width: 700px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ส่วนที่ 1: รูปแรก + ข้อความตรงกลาง -->
+  <section class="parallax img-one">
+    <p class="message">Welcome to the Parallax Page</p>
+  </section>
+
+  <!-- ส่วนที่ 2: บล็อกสีดำ + ข้อความ -->
+  <section class="black-block">
+    <p>Keep scrolling down to explore the next view.</p>
+  </section>
+
+  <!-- ส่วนที่ 3: รูปที่สอง + ข้อความตรงกลาง -->
+  <section class="parallax img-two">
+    <p class="message">You reached the bottom!</p>
+  </section>
+
+</body>
+</html>
