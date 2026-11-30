@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SNCF Sandwich — CSS-Only Drop-Down Menu</title>
+  <style>
+    :root {
+      --sncf-navy: #0c1f3f;
+      --sncf-navy-dark: #071329;
+      --sncf-plum: #6e1e5a;
+      --sncf-magenta: #a11c6b;
+      --sncf-ice: #e8f1f8;
+      --sncf-cream: #f7f4ee;
+      --sncf-ink: #172233;
+      --sncf-border: #d5dde6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(160deg, var(--sncf-ice) 0%, var(--sncf-cream) 100%);
+      color: var(--sncf-ink);
+      min-height: 100vh;
+    }
+
+    /* แถบนำทางหลัก (Top Bun ของ Sandwich) */
+    .sncf-header {
+      background-color: var(--sncf-navy);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(12, 31, 63, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .sncf-nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      font-size: 1.05rem;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--sncf-plum), var(--sncf-magenta));
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 16px;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: 8px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      background-color: rgba(255, 255, 255, 0.12);
+      outline: none;
+    }
+
+    .nav-link.highlight {
+      background: linear-gradient(135deg, var(--sncf-plum), var(--sncf-magenta));
+    }
+
+    /* ไส้แซนด์วิช: Drop-Down Menu ด้วย CSS ล้วน */
+    .dropdown-menu {
+      list-style: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 245px;
+      background-color: #ffffff;
+      border: 1px solid var(--sncf-border);
+      border-top: 4px solid var(--sncf-magenta);
+      border-radius: 10px;
+      box-shadow: 0 14px 30px rgba(12, 31, 63, 0.16);
+      padding: 8px 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+      pointer-events: none;
+    }
+
+    /* เปิดเมนูเมื่อ Hover หรือ Focus-within (ไม่ต้องใช้ JS) */
+    .nav-item:hover > .dropdown-menu,
+    .nav-item:focus-within > .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .dropdown-menu a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 18px;
+      color: var(--sncf-ink);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: background-color 0.15s ease, color 0.15s ease, padding-left 0.15s ease;
+    }
+
+    .dropdown-menu a:hover,
+    .dropdown-menu a:focus-visible {
+      background-color: #f4ecf2;
+      color: var(--sncf-magenta);
+      padding-left: 22px;
+      outline: none;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: var(--sncf-ice);
+      color: var(--sncf-navy);
+    }
+
+    /* ส่วนเนื้อหาหลัก (Bottom Bun ของ Sandwich) */
+    .hero {
+      max-width: 820px;
+      margin: 64px auto;
+      padding: 36px;
+      background-color: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--sncf-border);
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(12, 31, 63, 0.08);
+    }
+
+    .hero h1 {
+      font-size: 1.8rem;
+      color: var(--sncf-navy);
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      line-height: 1.65;
+      color: #3a475c;
+      margin-bottom: 16px;
+    }
+
+    .riddle-box {
+      margin-top: 20px;
+      padding: 18px 20px;
+      border-left: 4px solid var(--sncf-magenta);
+      background-color: #faf6f9;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="sncf-header">
+    <nav class="sncf-nav" aria-label="SNCF Primary Navigation">
+      <a href="#top" class="brand">
+        <span class="brand-badge">SNCF*</span>
+        <span>PARIS — LYON</span>
+      </a>
+
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="#trains" class="nav-link">Trains ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="#tgv">TGV INOUI <span class="tag">216 km/h</span></a></li>
+            <li><a href="#ouigo">OUIGO Express <span class="tag">224 km/h</span></a></li>
+            <li><a href="#ter">TER Regional <span class="tag">Local</span></a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a href="#sandwich" class="nav-link highlight">Sandwich Menu ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="#ham-cheese">Jambon-Beurre Classic <span class="tag">CSS</span></a></li>
+            <li><a href="#emmental">Comté &amp; Gruyère Melt <span class="tag">Pure HTML</span></a></li>
+            <li><a href="#no-js">Zero JavaScript Note <span class="tag">100% CSS</span></a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a href="#stations" class="nav-link">Stations ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="#paris-lyon">Paris Gare de Lyon</a></li>
+            <li><a href="#lyon-part-dieu">Lyon Part-Dieu</a></li>
+            <li><a href="#lyon-perrache">Lyon Perrache</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="hero" id="top">
+    <h1>SNCF* Sandwich Drop-Down Menu</h1>
+    <p>
+      เลื่อนเมาส์ (Hover) หรือกด <strong>Tab</strong> ที่เมนูด้านบนเพื่อเปิด Drop-down menu แบบใช้
+      <strong>HTML + CSS เท่านั้น</strong> 
+    </p>
+    <p>
+      <strong>วิธีส่งไฟล์ตามโจทย์ Cell 2-1 (ex01):</strong>  <code>&lt;style&gt;</code>
+      ไปบันทึกเป็น <code>menu.css</code> และเพิ่ม <code>&lt;link rel="stylesheet" href="menu.css" /&gt;</code>
+      ใน <code>menu.html</code> ภายในโฟลเดอร์ <code>~/discovery_piscine/cell02/ex01/</code>
+    </p>
+
+    <div class="riddle-box">
+      <strong>คำถามรถไฟในโจทย์:</strong> รถไฟออกจากปารีสไปลียง (216 km/h) และอีกลำออกจากลียงไปปารีสเวลา 23:00 (224 km/h) —
+      <strong>เมื่อสวนกัน รถไฟขบวนไหนอยู่ไกลจากปารีสมากกว่ากัน?</strong>
+      คำตอบคือ <em>ระยะห่างจากปารีสเท่ากันเป๊ะ</em> เพราะจุดที่ทั้งสองขบวนสวนกันคือตำแหน่งเดียวกันบนราง!
+    </div>
+  </main>
+</body>
+</html>
