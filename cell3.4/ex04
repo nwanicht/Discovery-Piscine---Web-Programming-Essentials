@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discovery Piscine - Cell 03 (jQuery Combined)</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #f4f6f9;
+      color: #1f2937;
+    }
+    h1 {
+      margin-top: 0;
+    }
+    .exercise-section {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+    .exercise-section h2 {
+      margin-top: 0;
+      font-size: 1.15rem;
+      color: #111827;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 8px;
+    }
+
+    /* ex00bis: Background Color Changer */
+    #bg-box {
+      padding: 36px;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px dashed #9ca3af;
+      background-color: #ffffff;
+      transition: background-color 0.2s ease;
+    }
+    #color-btn {
+      padding: 10px 18px;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: #fff;
+    }
+    #color-btn:hover {
+      background: #1d4ed8;
+    }
+
+    /* ex01bis: Balloon */
+    #balloon-stage {
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #balloon {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background-color: #ef4444;
+      cursor: pointer;
+      transition: width 0.12s ease, height 0.12s ease, background-color 0.12s ease;
+    }
+
+    /* ex02bis: Calculator */
+    .calc-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .calc-box input,
+    .calc-box select,
+    .calc-box button {
+      padding: 8px 12px;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+    }
+    #calc-submit {
+      background: #059669;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+    #calc-submit:hover {
+      background: #047857;
+    }
+
+    /* ex03bis: To Do List */
+    #new-todo-btn {
+      padding: 8px 14px;
+      font-size: 0.95rem;
+      border-radius: 6px;
+      border: none;
+      background: #7c3aed;
+      color: #fff;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+    #new-todo-btn:hover {
+      background: #6d28d9;
+    }
+    #ft_list {
+      min-height: 80px;
+      padding: 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+    .todo-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .todo-item:last-child {
+      margin-bottom: 0;
+    }
+    .todo-item:hover {
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+  </style>
+</head>
+<body>
+  <h1>Cell 03 Combined (jQuery)</h1>
+
+  <!-- ex00bis -->
+  <section class="exercise-section" id="sec-ex00bis">
+    <h2>ex00bis — Change Background Color</h2>
+    <div id="bg-box">
+      <button id="color-btn" type="button">Click me!</button>
+      <p id="color-code" style="margin-top: 12px; font-size: 0.9rem;">Current color: default</p>
+    </div>
+  </section>
+
+  <!-- ex01bis -->
+  <section class="exercise-section" id="sec-ex01bis">
+    <h2>ex01bis — Balloon</h2>
+    <div id="balloon-stage">
+      <div id="balloon" title="Click to grow, mouse leave to shrink"></div>
+    </div>
+  </section>
+
+  <!-- ex02bis -->
+  <section class="exercise-section" id="sec-ex02bis">
+    <h2>ex02bis — Calculator</h2>
+    <form class="calc-box" id="calc-form">
+      <input type="text" id="left-val" placeholder="Left operand" />
+      <select id="operator">
+        <option value="+">+</option>
+        <option value="-">-</option>
+        <option value="*">*</option>
+        <option value="/">/</option>
+        <option value="%">%</option>
+      </select>
+      <input type="text" id="right-val" placeholder="Right operand" />
+      <input type="submit" id="calc-submit" value="Calculate" />
+    </form>
+  </section>
+
+  <!-- ex03bis -->
+  <section class="exercise-section" id="sec-ex03bis">
+    <h2>ex03bis — To Do List</h2>
+    <button id="new-todo-btn" type="button">New</button>
+    <div id="ft_list"></div>
+  </section>
+
+  <script>
+    $(function () {
+      // ==========================================
+      // ex00bis: สุ่มเปลี่ยนสีพื้นหลังด้วย jQuery
+      // ==========================================
+      function randomHexColor() {
+        const hex = Math.floor(Math.random() * 0xffffff)
+          .toString(16)
+          .padStart(6, "0");
+        return "#" + hex;
+      }
+
+      $("#color-btn").on("click", function () {
+        const nextColor = randomHexColor();
+        $("#bg-box").css("background-color", nextColor);
+        $("#color-code").text("Current color: " + nextColor);
+      });
+
+      // ==========================================
+      // ex01bis: ลูกโป่งขยายเมื่อคลิก / หดเมื่อเอาเมาส์ออก
+      // ==========================================
+      const colors = ["#ef4444", "#22c55e", "#3b82f6"];
+      let size = 200;
+      let colorIdx = 0;
+
+      function renderBalloon() {
+        $("#balloon").css({
+          width: size + "px",
+          height: size + "px",
+          backgroundColor: colors[colorIdx]
+        });
+      }
+
+      $("#balloon").on("click", function () {
+        size += 10;
+        if (size > 420) {
+          size = 200;
+        }
+        colorIdx = (colorIdx + 1) % colors.length;
+        renderBalloon();
+      });
+
+      $("#balloon").on("mouseleave", function () {
+        size = Math.max(200, size - 5);
+        colorIdx = (colorIdx - 1 + colors.length) % colors.length;
+        renderBalloon();
+      });
+
+      // ==========================================
+      // ex02bis: เครื่องคิดเลขตรวจสอบเลขจำนวนเต็มบวก
+      // ==========================================
+      function isPositiveInt(str) {
+        return /^\d+$/.test(str.trim());
+      }
+
+      $("#calc-form").on("submit", function (e) {
+        e.preventDefault();
+
+        const leftRaw = $("#left-val").val();
+        const rightRaw = $("#right-val").val();
+        const op = $("#operator").val();
+
+        if (!isPositiveInt(leftRaw) || !isPositiveInt(rightRaw)) {
+          alert("Error :(");
+          return;
+        }
+
+        const a = parseInt(leftRaw, 10);
+        const b = parseInt(rightRaw, 10);
+
+        if ((op === "/" || op === "%") && b === 0) {
+          console.log("It's over 9000!");
+          alert("It's over 9000!");
+          return;
+        }
+
+        let result;
+        switch (op) {
+          case "+":
+            result = a + b;
+            break;
+          case "-":
+            result = a - b;
+            break;
+          case "*":
+            result = a * b;
+            break;
+          case "/":
+            result = a / b;
+            break;
+          case "%":
+            result = a % b;
+            break;
+        }
+
+        console.log("Result:", result);
+        alert("Result: " + result);
+      });
+
+      // ==========================================
+      // ex03bis: To Do List (เพิ่มด้านบนสุด และลบเมื่อคลิก)
+      // ==========================================
+      $("#new-todo-btn").on("click", function () {
+        const text = prompt("Enter a new TO DO:");
+        if (text === null) return;
+
+        const trimmed = text.trim();
+        if (trimmed === "") return;
+
+        const $item = $("<div></div>")
+          .addClass("todo-item")
+          .text(trimmed)
+          .on("click", function () {
+            if (confirm("Do you want to remove this TO DO?")) {
+              $(this).remove();
+            }
+          });
+
+        $("#ft_list").prepend($item);
+      });
+    });
+  </script>
+</body>
+</html>
