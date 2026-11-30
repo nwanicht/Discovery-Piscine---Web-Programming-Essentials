@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To do or not to do</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f4f6f9;
+      color: #1f2937;
+      display: flex;
+      justify-content: center;
+      padding: 48px 16px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .app-header h1 {
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+    }
+
+    #new-btn {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    #new-btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    #ft_list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #ft_list > div {
+      background-color: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 12px 14px;
+      cursor: pointer;
+      word-break: break-word;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    #ft_list > div:hover {
+      background-color: #fef2f2;
+      border-color: #fca5a5;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>TO DO LIST</h1>
+      <button id="new-btn" type="button">New</button>
+    </header>
+    <div id="ft_list"></div>
+  </div>
+
+  <script>
+    const COOKIE_NAME = "ft_todo_list";
+
+    function setCookie(name, value, days = 30) {
+      const expires = new Date(Date.now() + days * 24 * 60 * 60 * 1000).toUTCString();
+      document.cookie = `${encodeURIComponent(name)}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
+    }
+
+    function getCookie(name) {
+      const target = `${encodeURIComponent(name)}=`;
+      const parts = document.cookie ? document.cookie.split("; ") : [];
+      for (const part of parts) {
+        if (part.indexOf(target) === 0) {
+          return decodeURIComponent(part.substring(target.length));
+        }
+      }
+      return null;
+    }
+
+    function saveTodos(listContainer) {
+      const todos = [];
+      for (const child of listContainer.children) {
+        todos.push(child.textContent);
+      }
+      setCookie(COOKIE_NAME, JSON.stringify(todos));
+    }
+
+    function createTodoElement(text, listContainer) {
+      const item = document.createElement("div");
+      item.textContent = text;
+
+      item.addEventListener("click", () => {
+        const shouldDelete = window.confirm(`Do you want to remove "${item.textContent}"?`);
+        if (shouldDelete) {
+          item.remove();
+          saveTodos(listContainer);
+        }
+      });
+
+      return item;
+    }
+
+    function prependTodo(text, listContainer) {
+      const item = createTodoElement(text, listContainer);
+      listContainer.prepend(item);
+    }
+
+    function loadTodos(listContainer) {
+      const raw = getCookie(COOKIE_NAME);
+      if (!raw) {
+        return;
+      }
+
+      try {
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) {
+          return;
+        }
+        for (let i = parsed.length - 1; i >= 0; i--) {
+          if (typeof parsed[i] === "string" && parsed[i].trim() !== "") {
+            prependTodo(parsed[i], listContainer);
+          }
+        }
+      } catch (err) {
+        console.error("Failed to parse todo cookie:", err);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const newBtn = document.getElementById("new-btn");
+      const listContainer = document.getElementById("ft_list");
+
+      loadTodos(listContainer);
+
+      newBtn.addEventListener("click", () => {
+        const input = window.prompt("Enter a new TO DO:");
+        if (input === null) {
+          return;
+        }
+
+        const trimmed = input.trim();
+        if (trimmed === "") {
+          return;
+        }
+
+        prependTodo(trimmed, listContainer);
+        saveTodos(listContainer);
+      });
+    });
+  </script>
+</body>
+</html>
