@@ -1,0 +1,24 @@
+mkdir -p ~/discovery_piscine/cell01/ex03 && cat << 'EOF' > ~/discovery_piscine/cell01/ex03/piscineweb.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piscine Web - Exercise 03</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; line-height: 1.6; }
+    .gallery img { max-width: 320px; height: auto; display: inline-block; margin-right: 16px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Discovery Piscine Web</h1>
+  <p>Click the first image below to open the link:</p>
+  <div class="gallery">
+    <a href="https://www.youtube.com/watch?v=INscMGmhmX4">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/640px-PNG_transparency_demonstration_1.png" alt="First clickable image" />
+    </a>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/640px-React-icon.svg.png" alt="Second image" />
+  </div>
+</body>
+</html>
+EOF
