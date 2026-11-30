@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piscine Web</title>
+</head>
+<body>
+  <h1>Piscine Web</h1>
+
+  <p>Programmers while reviewing the codes</p>
+  <p>Why?</p>
+  <p>Why?</p>
+  <p>THE ASSEMBLY</p>
+  <p>Why?</p>
+  <p>Oh, that's why.</p>
+
+  <img src="https://example.com/your-first-cat-image.jpg" alt="First image from Google" />
+  <img src="https://example.com/your-second-cat-image.jpg" alt="Second image from Google" />
+</body>
+</html>
