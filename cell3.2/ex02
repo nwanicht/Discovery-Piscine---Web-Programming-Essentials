@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>It's over 9000</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #f4f4f9;
+    }
+
+    .calc-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 24px;
+      background: #ffffff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      width: 280px;
+    }
+
+    input[type="text"],
+    select,
+    input[type="submit"] {
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    input[type="submit"] {
+      background-color: #222;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #444;
+    }
+  </style>
+</head>
+<body>
+  <form id="calc-form" class="calc-form">
+    <input type="text" id="left" name="left" placeholder="Left member" />
+    <select id="operator" name="operator">
+      <option value="+">+</option>
+      <option value="-">-</option>
+      <option value="*">*</option>
+      <option value="/">/</option>
+      <option value="%">%</option>
+    </select>
+    <input type="text" id="right" name="right" placeholder="Right member" />
+    <input type="submit" value="Try me!" />
+  </form>
+
+  <script>
+    function isPositiveInteger(value) {
+      return /^(0|[1-9]\d*)$/.test(value.trim());
+    }
+
+    document.getElementById("calc-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const leftRaw = document.getElementById("left").value;
+      const rightRaw = document.getElementById("right").value;
+      const op = document.getElementById("operator").value;
+
+      if (!isPositiveInteger(leftRaw) || !isPositiveInteger(rightRaw)) {
+        alert("Error : (");
+        console.log("Error : (");
+        return;
+      }
+
+      const left = Number(leftRaw.trim());
+      const right = Number(rightRaw.trim());
+
+      if ((op === "/" || op === "%") && right === 0) {
+        alert("It's over 9000!");
+        console.log("It's over 9000!");
+        return;
+      }
+
+      let result;
+      switch (op) {
+        case "+":
+          result = left + right;
+          break;
+        case "-":
+          result = left - right;
+          break;
+        case "*":
+          result = left * right;
+          break;
+        case "/":
+          result = left / right;
+          break;
+        case "%":
+          result = left % right;
+          break;
+      }
+
+      alert(result);
+      console.log(result);
+    });
+
+    setInterval(function () {
+      alert("Please, use me...");
+    }, 30000);
+  </script>
+</body>
+</html>
