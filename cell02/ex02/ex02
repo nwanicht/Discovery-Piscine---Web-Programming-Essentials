@@ -1,1 +1,2 @@
-
+mkdir -p ex02
+printf '%s\n' 'ใส่คำสั่งของคุณตรงนี้' > ex02/midLS
