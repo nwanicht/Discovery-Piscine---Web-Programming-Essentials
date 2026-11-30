@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Profile Card</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #f0f2f5;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .card {
+      width: 320px;
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .card-header {
+      background-color: #1f2937;
+      color: #ffffff;
+      padding: 16px;
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: none;
+    }
+
+    .info-table td {
+      border: none;
+      padding: 8px 16px;
+    }
+
+    .avatar-cell {
+      padding-top: 24px !important;
+      padding-bottom: 10px !important;
+    }
+
+    .avatar {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      border: 3px solid #1f2937;
+      background-color: #e5e7eb;
+      display: inline-block;
+    }
+
+    .login {
+      font-size: 20px;
+      font-weight: bold;
+      color: #111827;
+      padding-top: 4px !important;
+      padding-bottom: 2px !important;
+    }
+
+    .description {
+      font-size: 14px;
+      color: #4b5563;
+      padding-top: 0 !important;
+      padding-bottom: 14px !important;
+    }
+
+    .socials {
+      padding-top: 4px !important;
+      padding-bottom: 20px !important;
+    }
+
+    .social-link {
+      display: inline-block;
+      margin: 0 8px;
+      transition: transform 0.2s ease;
+    }
+
+    .social-link:hover {
+      transform: scale(1.15);
+    }
+
+    .social-icon {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .contact-btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background-color: #2563eb;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .contact-btn:hover {
+      background-color: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="card-header">User Profile Card</div>
+
+    <table class="info-table">
+      <tr>
+        <td class="avatar-cell">
+          <svg class="avatar" viewBox="0 0 100 100" aria-label="Profile picture">
+            <circle cx="50" cy="36" r="18" fill="#374151" />
+            <path d="M18 88 C18 66, 82 66, 82 88 Z" fill="#374151" />
+          </svg>
+        </td>
+      </tr>
+      <tr>
+        <td class="login">your_login</td>
+      </tr>
+      <tr>
+        <td class="description">Web learner</td>
+      </tr>
+      <tr>
+        <td class="socials">
+          <a class="social-link" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="#111827">
+              <circle cx="12" cy="12" r="11" />
+              <text x="12" y="16" text-anchor="middle" fill="#ffffff" font-size="11" font-family="Arial, sans-serif" font-weight="bold">GH</text>
+            </svg>
+          </a>
+          <a class="social-link" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="#0a66c2">
+              <rect x="1" y="1" width="22" height="22" rx="4" />
+              <text x="12" y="16" text-anchor="middle" fill="#ffffff" font-size="11" font-family="Arial, sans-serif" font-weight="bold">in</text>
+            </svg>
+          </a>
+          <a class="social-link" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="#1f2937">
+              <rect x="1" y="1" width="22" height="22" rx="4" />
+              <text x="12" y="16" text-anchor="middle" fill="#ffffff" font-size="11" font-family="Arial, sans-serif" font-weight="bold">X</text>
+            </svg>
+          </a>
+        </td>
+      </tr>
+    </table>
+
+    <button class="contact-btn" type="button" onclick="alert('Contact: your_login@student.42.fr')">
+      Contact
+    </button>
+  </div>
+</body>
+</html>
